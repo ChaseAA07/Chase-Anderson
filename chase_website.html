@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chase | Accounting Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a18;--ink-muted:#5a5a55;--ink-faint:#9a9a93;
+  --paper:#faf9f6;--paper-warm:#f4f2ed;--rule:#e2e0d8;
+  --accent:#2a4a3e;--accent-light:#e8efe9;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 4rem;background:rgba(250,249,246,0.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav-logo{font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:4.5rem}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:6rem 4rem;border-right:1px solid var(--rule)}
+.hero-tag{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;animation:fadeUp .6s ease both}
+.hero-name{font-family:var(--serif);font-size:clamp(3rem,5.5vw,5rem);font-weight:300;line-height:1.05;letter-spacing:-.01em;margin-bottom:1.5rem;animation:fadeUp .7s ease .1s both}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-headline{font-size:.95rem;color:var(--ink-muted);max-width:40ch;line-height:1.8;margin-bottom:3rem;animation:fadeUp .7s ease .2s both}
+.hero-cta{display:inline-flex;align-items:center;gap:.75rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:.25rem;transition:gap .2s;animation:fadeUp .7s ease .3s both;width:fit-content}
+.hero-cta:hover{gap:1.25rem}
+.hero-right{display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 4rem 6rem 5rem;background:var(--paper-warm);animation:fadeUp .7s ease .15s both}
+.headshot-frame{width:100%;max-width:300px;aspect-ratio:3/4;background:var(--rule);border-radius:2px;display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;position:relative;overflow:hidden}
+.headshot-frame-inner{display:flex;flex-direction:column;align-items:center;gap:.5rem;position:relative;z-index:1}
+.headshot-silhouette-head{width:72px;height:72px;background:var(--ink-faint);border-radius:50%}
+.headshot-silhouette-body{width:120px;height:80px;background:var(--ink-faint);border-radius:50% 50% 0 0;margin-top:8px}
+.headshot-note{font-size:.7rem;color:var(--ink-faint);margin-top:.75rem;text-align:center}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:300px;animation:fadeUp .7s ease .35s both}
+.stat{border-top:1px solid var(--rule);padding-top:.75rem}
+.stat-num{font-family:var(--serif);font-size:1.8rem;font-weight:400;line-height:1;color:var(--ink)}
+.stat-label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-top:.2rem}
+
+/* SECTIONS */
+section{padding:6rem 4rem}
+.section-header{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:4rem;border-bottom:1px solid var(--rule);padding-bottom:1.5rem}
+.section-number{font-family:var(--serif);font-size:.9rem;color:var(--ink-faint);font-style:italic}
+.section-title{font-family:var(--serif);font-size:2.2rem;font-weight:400;letter-spacing:-.01em}
+
+/* ABOUT */
+#about{background:var(--paper-warm);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;align-items:start}
+.about-left h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin-bottom:1.25rem;line-height:1.35}
+.about-left p{color:var(--ink-muted);font-size:.92rem;margin-bottom:1.1rem}
+.social-links{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.25rem;border:1px solid var(--rule);border-radius:2px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--paper);transition:background .2s,border-color .2s,color .2s}
+.social-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.values-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.value-item{padding:1.5rem;background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.value-icon{font-size:1.3rem;margin-bottom:.75rem;display:block}
+.value-title{font-family:var(--serif);font-size:1.1rem;font-weight:500;margin-bottom:.4rem}
+.value-desc{font-size:.82rem;color:var(--ink-muted);line-height:1.65}
+
+/* EXPERIENCE */
+#experience{border-bottom:1px solid var(--rule)}
+.exp-list{display:flex;flex-direction:column}
+.exp-item{display:grid;grid-template-columns:190px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--rule);align-items:start}
+.exp-item:last-child{border-bottom:none}
+.exp-date{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.4rem}
+.exp-company{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--accent)}
+.exp-location{font-size:.75rem;color:var(--ink-faint);margin-top:.15rem}
+.exp-role{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin-bottom:.75rem}
+.exp-desc{font-size:.88rem;color:var(--ink-muted);line-height:1.8;max-width:60ch}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tag{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .75rem;background:var(--accent-light);color:var(--accent);border-radius:2px}
+
+/* SKILLS */
+#skills{background:var(--paper-warm);border-bottom:1px solid var(--rule)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.skill-category{padding:2rem;background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.skill-cat-title{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule)}
+.skill-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.skill-list li{font-size:.88rem;color:var(--ink-muted);display:flex;align-items:center;gap:.6rem}
+.skill-list li::before{content:'';width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* BLOG */
+#blog{border-bottom:1px solid var(--rule)}
+.blog-posts{display:flex;flex-direction:column;gap:0}
+
+/* POST */
+.post{display:grid;grid-template-columns:190px 1fr;gap:4rem;padding:4rem 0;border-bottom:1px solid var(--rule)}
+.post:first-child{padding-top:0}
+.post:last-child{border-bottom:none;padding-bottom:0}
+.post-sidebar{position:sticky;top:6rem;height:fit-content}
+.post-num{font-family:var(--serif);font-size:3.5rem;font-weight:300;color:var(--rule);line-height:1;margin-bottom:1rem}
+.post-category{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.post-date{font-size:.72rem;color:var(--ink-faint)}
+.post-title{font-family:var(--serif);font-size:1.9rem;font-weight:400;line-height:1.2;margin-bottom:.5rem}
+.post-subtitle{font-size:.95rem;color:var(--ink-muted);margin-bottom:2rem;font-style:italic;font-family:var(--serif)}
+.post-image{width:100%;aspect-ratio:16/7;background:var(--paper-warm);border:1px solid var(--rule);border-radius:2px;margin-bottom:.5rem;overflow:hidden}
+.post-image img{width:100%;height:100%;object-fit:cover;display:block}
+.post-caption{font-size:.73rem;color:var(--ink-faint);font-style:italic;margin-bottom:2rem}
+.post-body h2{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin:2rem 0 .75rem;color:var(--ink)}
+.post-body p{font-size:.92rem;color:var(--ink-muted);line-height:1.85;margin-bottom:1.2rem;max-width:66ch}
+.post-body a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent-light);text-underline-offset:3px;transition:text-decoration-color .2s}
+.post-body a:hover{text-decoration-color:var(--accent)}
+.pullquote{border-left:2px solid var(--accent);margin:2rem 0;padding:.75rem 1.5rem;background:var(--accent-light);border-radius:0 2px 2px 0}
+.pullquote p{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--accent) !important;font-style:italic;line-height:1.6;margin:0 !important;max-width:none !important}
+
+/* CONTACT */
+#contact{background:var(--ink);color:var(--paper)}
+#contact .section-title{color:var(--paper)}
+#contact .section-number{color:rgba(255,255,255,.3)}
+#contact .section-header{border-color:rgba(255,255,255,.12)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.contact-intro{font-family:var(--serif);font-size:1.55rem;font-weight:300;line-height:1.5;color:rgba(255,255,255,.85);margin-bottom:2.5rem}
+.contact-email{font-family:var(--serif);font-size:1.15rem;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:.2rem;transition:border-color .2s}
+.contact-email:hover{border-color:#fff}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border:1px solid rgba(255,255,255,.12);border-radius:2px;text-decoration:none;color:rgba(255,255,255,.8);transition:background .2s,border-color .2s,color .2s}
+.contact-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:#fff}
+.cl-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.2rem}
+.cl-val{font-family:var(--serif);font-size:1rem}
+.cl-arr{font-size:1rem}
+
+/* FOOTER */
+footer{padding:2rem 4rem;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--ink-faint)}
+
+/* ANIMATION */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:5.5rem 1.5rem 3rem;border-right:none}
+  .hero-right{padding:2rem 1.5rem 3rem}
+  section{padding:4rem 1.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .exp-item{grid-template-columns:1fr;gap:.75rem}
+  .skills-grid{grid-template-columns:1fr}
+  .post{grid-template-columns:1fr;gap:1.5rem}
+  .post-sidebar{position:static}
+  .values-list{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Chase</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Accounting · Tax · Advisory</p>
+    <h1 class="hero-name">Chase<br><em>Accounting</em><br>Professional</h1>
+    <p class="hero-headline">Dedicated accounting student at Penn State's Smeal College of Business — driven by precision, integrity, and a relentless work ethic on the path to the CPA.</p>
+    <a href="#about" class="hero-cta">Learn more →</a>
+  </div>
+  <div class="hero-right">
+    <div class="headshot-frame">
+      <div class="headshot-frame-inner">
+        <div class="headshot-silhouette-head"></div>
+        <div class="headshot-silhouette-body"></div>
+        <p class="headshot-note">[ Add your headshot here ]</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">150</div>
+        <div class="stat-label">CPA credits</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-left">
+      <h3>Building a career at the intersection of numbers and strategy.</h3>
+      <p>I'm a junior accounting student at Penn State's Smeal College of Business, pursuing my BS in Accounting with plans to complete the one-year MAcc program by May 2028 — fulfilling the 150-credit CPA requirement and positioning myself for a career in public accounting.</p>
+      <p>With hands-on experience through a tax internship at Brown Plus and current work as an IRS-certified VITA volunteer, I've applied classroom knowledge to real client situations from early on. This summer, I'll expand that experience as an accounting intern at the Theodore Roosevelt Medora Foundation in Medora, ND.</p>
+      <p>Whether working independently or leading a team, I bring the same standard: accurate, timely, thoughtful work — and a genuine desire to help the businesses and clients I serve make better decisions.</p>
+      <div class="social-links">
+        <a href="https://linkedin.com" target="_blank" class="social-link">LinkedIn ↗</a>
+        <a href="#contact" class="social-link">Get in Touch</a>
+      </div>
+    </div>
+    <div class="about-right">
+      <ul class="values-list">
+        <li class="value-item">
+          <span class="value-icon">⚖️</span>
+          <div class="value-title">Precision & Accuracy</div>
+          <p class="value-desc">Every number tells a story. I take care to get the details right — because accuracy is the foundation of trust in accounting.</p>
+        </li>
+        <li class="value-item">
+          <span class="value-icon">📈</span>
+          <div class="value-title">Continuous Growth</div>
+          <p class="value-desc">From earning IRS VITA certification to pursuing the CPA, I'm always investing in professional development and expanding my expertise.</p>
+        </li>
+        <li class="value-item">
+          <span class="value-icon">🤝</span>
+          <div class="value-title">Client-Centered</div>
+          <p class="value-desc">Great accounting isn't just compliance — it's helping clients understand their financial picture and make better decisions.</p>
+        </li>
+        <li class="value-item">
+          <span class="value-icon">🏆</span>
+          <div class="value-title">Work Ethic</div>
+          <p class="value-desc">I bring the same drive to every role — whether it's tax season at a CPA firm or training new team members in a fast-paced environment.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Summer 2026</div>
+        <div class="exp-company">TRMF</div>
+        <div class="exp-location">Medora, ND</div>
+      </div>
+      <div>
+        <div class="exp-role">Accounting Intern</div>
+        <p class="exp-desc">Joining the Theodore Roosevelt Medora Foundation as an accounting intern to gain hands-on experience in nonprofit financial operations, budgeting, and reporting for an organization dedicated to preserving the legacy of Theodore Roosevelt's North Dakota.</p>
+        <div class="exp-tags"><span class="tag">Nonprofit</span><span class="tag">Financial Reporting</span><span class="tag">Budgeting</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">2024 – Present</div>
+        <div class="exp-company">VITA / IRS</div>
+        <div class="exp-location">Penn State</div>
+      </div>
+      <div>
+        <div class="exp-role">IRS-Certified VITA Volunteer</div>
+        <p class="exp-desc">Provide free tax preparation services to qualifying individuals and families through the IRS Volunteer Income Tax Assistance program. Earned IRS certification and applied classroom tax knowledge to real client returns, developing skills in accuracy, compliance, and client communication.</p>
+        <div class="exp-tags"><span class="tag">Tax Preparation</span><span class="tag">IRS Certified</span><span class="tag">Client Relations</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">Prior</div>
+        <div class="exp-company">Brown Plus</div>
+        <div class="exp-location">Hanover, PA</div>
+      </div>
+      <div>
+        <div class="exp-role">Tax Intern</div>
+        <p class="exp-desc">Completed a tax internship at Brown Plus, a regional CPA firm, gaining exposure to individual and business tax returns, client documentation, and firm workflows during tax season. Built foundational public accounting skills in a professional environment.</p>
+        <div class="exp-tags"><span class="tag">Public Accounting</span><span class="tag">Tax</span><span class="tag">Client Work</span></div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-date">5+ Years</div>
+        <div class="exp-company">Chick-fil-A</div>
+        <div class="exp-location">Pennsylvania</div>
+      </div>
+      <div>
+        <div class="exp-role">Team Trainer</div>
+        <p class="exp-desc">Over five years in a high-volume, customer-focused environment, progressing to Team Trainer. Responsible for onboarding new team members, maintaining quality standards, and demonstrating the leadership and reliability I bring to every professional setting.</p>
+        <div class="exp-tags"><span class="tag">Leadership</span><span class="tag">Training</span><span class="tag">Operations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Technical Accounting</div>
+      <ul class="skill-list">
+        <li>Tax preparation (individual &amp; business)</li>
+        <li>Financial statement analysis</li>
+        <li>Lease accounting (ASC 842)</li>
+        <li>Deferred tax accounting (ASC 740)</li>
+        <li>Budgeting &amp; forecasting</li>
+        <li>Nonprofit financial reporting</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Technology</div>
+      <ul class="skill-list">
+        <li>Microsoft Excel (Advanced)</li>
+        <li>Power BI</li>
+        <li>AI tools &amp; automation</li>
+        <li>Tax preparation software</li>
+        <li>Microsoft Office Suite</li>
+      </ul>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Professional</div>
+      <ul class="skill-list">
+        <li>Client relations &amp; communication</li>
+        <li>Team leadership &amp; training</li>
+        <li>Attention to detail</li>
+        <li>Time management</li>
+        <li>IRS VITA Certified</li>
+        <li>CPA Candidate (2028)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Blog</h2>
+  </div>
+  <div class="blog-posts">
+
+    <!-- POST 1 -->
+    <article class="post">
+      <div class="post-sidebar">
+        <div class="post-num">01</div>
+        <div class="post-category">CPA Exam &amp; Career</div>
+        <div class="post-date">March 2026</div>
+      </div>
+      <div class="post-body">
+        <h1 class="post-title">The 150-Hour Rule: Why the CPA's Biggest Barrier Might Be Worth Every Credit</h1>
+        <p class="post-subtitle">A student's take on the education requirement reshaping the accounting pipeline.</p>
+        <div class="post-image">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80" alt="Student studying with textbooks and a calculator" loading="lazy" />
+        </div>
+        <p class="post-caption">The path to CPA licensure demands more than passing four exams. Photo: Unsplash</p>
+        <h2>The Rule Nobody Mentions in the Brochure</h2>
+        <p>Most accounting students discover it junior year: you can pass all four sections of the CPA exam and still not be licensed. The culprit is the 150-credit hour requirement — a rule that effectively mandates a fifth year of education before licensure in most states.</p>
+        <p>It's drawn debate for years. Critics argue it creates an unnecessary financial and time burden, particularly for first-generation and lower-income students. <a href="https://www.journalofaccountancy.com/issues/2023/jan/reimagining-cpa-pipeline.html" target="_blank">A Journal of Accountancy analysis</a> linked declining CPA exam candidate numbers partly to this barrier, raising real concerns about the profession's long-term talent pipeline.</p>
+        <div class="pullquote"><p>"The accounting profession is at an inflection point — the question isn't whether change is coming, but how quickly we adapt."</p></div>
+        <h2>Why I'm Still Choosing the MAcc Route</h2>
+        <p>As someone planning to complete Penn State's one-year MAcc program by May 2028, I've thought hard about this. My answer is yes — and not just because of the licensing requirement.</p>
+        <p>A master's program provides depth in areas that don't fit into an undergraduate curriculum — advanced tax, forensic accounting, data analytics. More practically, many top public accounting firms use MAcc recruiting as a pipeline for competitive roles. For someone targeting regional and national mid-market firms, having those credentials genuinely matters in the room.</p>
+        <p>Is the 150-hour rule perfect? No. But approaching it strategically — choosing a program that builds real skills, not just credits — turns a hurdle into an actual advantage.</p>
+      </div>
+    </article>
+
+    <!-- POST 2 -->
+    <article class="post">
+      <div class="post-sidebar">
+        <div class="post-num">02</div>
+        <div class="post-category">Tax Trends</div>
+        <div class="post-date">February 2026</div>
+      </div>
+      <div class="post-body">
+        <h1 class="post-title">Tax Season 2026: What's Changing and What It Means for You</h1>
+        <p class="post-subtitle">From TCJA sunset provisions to IRS modernization — this filing season has more moving parts than usual.</p>
+        <div class="post-image">
+          <img src="https://images.unsplash.com/photo-1434626881859-194d67b2b86f?w=900&q=80" alt="Tax documents and financial paperwork on a desk" loading="lazy" />
+        </div>
+        <p class="post-caption">Tax code changes in 2026 are creating real complexity for individuals and businesses. Photo: Unsplash</p>
+        <h2>The TCJA Countdown</h2>
+        <p>If you haven't heard about the Tax Cuts and Jobs Act expiration yet, get ready — it's the story of the 2025–2026 tax planning cycle. Many individual provisions from the 2017 legislation are set to sunset at the end of 2025, putting tax rates, the standard deduction, and key deductions in flux depending on what Congress does.</p>
+        <p>As a VITA volunteer preparing real returns this season, I've seen firsthand how confusing this uncertainty is for everyday taxpayers. <a href="https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2025" target="_blank">The IRS has issued inflation-adjusted figures for 2025</a>, but what happens beyond that is still moving — and a real reason to engage a tax professional sooner rather than later.</p>
+        <div class="pullquote"><p>"The clients who benefit most from their accountant aren't just getting their return filed on time — they're planning proactively throughout the year."</p></div>
+        <h2>What IRS Modernization Means for Taxpayers</h2>
+        <p>On the administrative side, IRS technology upgrades funded by the Inflation Reduction Act have improved processing times. The agency has also expanded its Direct File program, allowing eligible taxpayers to file directly with the IRS at no cost in participating states — a meaningful shift in how Americans interact with the tax system.</p>
+        <p>From a career standpoint, this is genuinely exciting. Tax work is evolving from pure compliance toward strategic advisory. The accountants who thrive in this environment will be the ones who understand both the code and the client — and I'm working toward being exactly that.</p>
+      </div>
+    </article>
+
+    <!-- POST 3 -->
+    <article class="post">
+      <div class="post-sidebar">
+        <div class="post-num">03</div>
+        <div class="post-category">AI in Accounting</div>
+        <div class="post-date">January 2026</div>
+      </div>
+      <div class="post-body">
+        <h1 class="post-title">AI Is Entering the Accounting Room — Here's Why That's an Opportunity, Not a Threat</h1>
+        <p class="post-subtitle">How future CPAs can position themselves to work alongside AI, not against it.</p>
+        <div class="post-image">
+          <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&q=80" alt="Abstract representation of artificial intelligence and data" loading="lazy" />
+        </div>
+        <p class="post-caption">Artificial intelligence is reshaping accounting workflows — and creating new opportunities for professionals who embrace it. Photo: Unsplash</p>
+        <h2>The Conversation Every Accounting Student Is Having</h2>
+        <p>Bring up AI in any accounting class right now and you'll get two reactions: anxiety or excitement. The concern is real — <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank">McKinsey's research on AI adoption</a> shows that finance and accounting functions are among the most impacted by generative AI, with significant potential to automate routine tasks like data entry, reconciliations, and parts of tax prep.</p>
+        <p>It's worth taking seriously. But it's also worth looking at the other side of that equation.</p>
+        <div class="pullquote"><p>"The accountants who will thrive aren't the ones who resist AI — they're the ones who learn to wield it with judgment and expertise."</p></div>
+        <h2>What AI Still Can't Replace</h2>
+        <p>What automation cannot replicate — at least not anytime soon — is professional judgment. The ability to understand context behind the numbers, communicate a recommendation clearly, and take personal responsibility for that advice. These are deeply human skills, and they're exactly what clients pay for.</p>
+        <p>I've already incorporated AI tools into my own workflow — using them for research, drafting, and working through technical accounting questions faster than a textbook allows. The students who stand out in recruiting won't be the ones who avoided these tools. They'll be the ones who learned to use them critically and responsibly.</p>
+        <p>My read on this: accounting isn't shrinking because of AI. It's shifting. The roles of the future will require both technical accounting knowledge and fluency with technology. Start building that combination now, and you'll be ahead of the curve when it matters most.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">Open to internship opportunities, professional connections, and conversations about accounting, tax, and the future of the profession.</p>
+      <a href="mailto:your.email@psu.edu" class="contact-email">your.email@psu.edu</a>
+    </div>
+    <div class="contact-links">
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <div><div class="cl-label">Connect on</div><div class="cl-val">LinkedIn</div></div>
+        <span class="cl-arr">↗</span>
+      </a>
+      <a href="mailto:your.email@psu.edu" class="contact-link">
+        <div><div class="cl-label">Send an</div><div class="cl-val">Email</div></div>
+        <span class="cl-arr">→</span>
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <div><div class="cl-label">Based in</div><div class="cl-val">State College, PA</div></div>
+        <span class="cl-arr">📍</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Chase. All rights reserved.</span>
+  <span>Accounting · Penn State Smeal · CPA Candidate</span>
+</footer>
+
+</body>
+</html>
